@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Repàs de la nutrició humana · 5è</title>
+<style>
+:root{--green:#275f50;--light:#eef7f3;--line:#dbe8e3;--red:#fff0f0;--ok:#eaf8ee;--muted:#60706b;--accent:#4b8f79}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:#f5faf8;color:#23483f}
+.wrap{max-width:920px;margin:auto;padding:14px 12px 55px}
+.hero{background:linear-gradient(135deg,#dff3ea,#dbeff6);border:3px solid #fff;border-radius:28px;padding:22px;text-align:center;box-shadow:0 8px 24px #173b6314}
+.tag{display:inline-block;background:#fff;border-radius:999px;padding:8px 15px;font-weight:900}
+h1{font-size:clamp(34px,7vw,54px);margin:10px 0 5px}
+.panel,.q{background:#fff;border:2px solid var(--line);border-radius:20px;padding:17px;margin:14px 0}
+.q.correct{background:var(--ok);border-color:#84cf94}
+.q.wrong{background:var(--red);border-color:#ed9e9e}
+.q h3{margin:0 0 12px;font-size:19px;line-height:1.4}
+.pill{display:inline-block;background:#edf7f3;color:#2d6c5a;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:900;margin-bottom:10px}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.option{display:flex;align-items:center;gap:10px;border:2px solid #dfeae6;border-radius:13px;padding:12px;background:#fff;font-weight:800}
+.option.selected{border-color:#4f9b84;background:#f0faf6}
+.option.good{border-color:#75c889;background:#effaf2}
+.option.bad{border-color:#e58f8f;background:#fff3f3}
+input[type=radio]{width:22px;height:22px;accent-color:#4b8f79;flex:none}
+.feedback{display:none;margin-top:10px;font-weight:800;line-height:1.4}
+.feedback.show{display:block}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:20px 0}
+button{border:0;border-radius:999px;padding:14px 22px;font-size:18px;font-weight:900}
+.primary{background:var(--green);color:white}
+.secondary{background:#e8f4ef;color:var(--green)}
+.result{display:none;padding:18px;border-radius:18px;text-align:center;font-size:22px;font-weight:900;background:#eef8f3}
+.small{font-size:14px;color:var(--muted)}
+.progress{height:10px;background:#e6efeb;border-radius:999px;overflow:hidden}
+.progress>div{height:100%;background:#4b8f79;width:0}
+@media(max-width:680px){.options{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<section class="hero">
+<div class="tag">MEDI NATURAL · 5è · REPÀS INTERACTIU</div>
+<h1>🫀 LA NUTRICIÓ HUMANA</h1>
+<p><b>Alimentació, digestió, respiració, circulació, excreció i nutrició cel·lular</b></p>
+</section>
+
+<section class="panel">
+<p>Respon les <b>29 preguntes</b>. La correcció només apareixerà quan premis <b>Comprova les respostes</b>.</p>
+<div id="count" class="small">0 de 29 respostes</div>
+<div class="progress"><div id="fill"></div></div>
+</section>
+
+<form id="quiz" autocomplete="off">
+<article class="q" data-answer="Perquè les cèl·lules necessiten oxigen per obtenir energia"><div class="pill">1/29 · Respiració i energia</div><h3>En una cursa de natació, per què és important mantenir un bon ritme respiratori?</h3><div class="options"><label class="option"><input type="radio" name="q1" value="Perquè les cèl·lules necessiten oxigen per obtenir energia"><span>Perquè les cèl·lules necessiten oxigen per obtenir energia</span></label><label class="option"><input type="radio" name="q1" value="Perquè l’oxigen es transforma directament en sang"><span>Perquè l’oxigen es transforma directament en sang</span></label><label class="option"><input type="radio" name="q1" value="Perquè així els músculs no necessiten nutrients"><span>Perquè així els músculs no necessiten nutrients</span></label><label class="option"><input type="radio" name="q1" value="Perquè l’aire refreda el cos"><span>Perquè l’aire refreda el cos</span></label></div><div class="feedback">Les cèl·lules necessiten oxigen per obtenir l’energia que necessiten.</div></article><article class="q" data-answer="El cor"><div class="pill">2/29 · Aparell circulatori</div><h3>Quin òrgan bombeja la sang perquè arribi a tot el cos?</h3><div class="options"><label class="option"><input type="radio" name="q2" value="Els pulmons"><span>Els pulmons</span></label><label class="option"><input type="radio" name="q2" value="El cor"><span>El cor</span></label><label class="option"><input type="radio" name="q2" value="L’estómac"><span>L’estómac</span></label><label class="option"><input type="radio" name="q2" value="Els ronyons"><span>Els ronyons</span></label></div><div class="feedback">El cor impulsa la sang per tot l’organisme.</div></article><article class="q" data-answer="Augmenta"><div class="pill">3/29 · Aparell circulatori</div><h3>Quan fem exercici intens, què passa amb el ritme del cor?</h3><div class="options"><label class="option"><input type="radio" name="q3" value="Disminueix"><span>Disminueix</span></label><label class="option"><input type="radio" name="q3" value="Es manté igual"><span>Es manté igual</span></label><label class="option"><input type="radio" name="q3" value="Augmenta"><span>Augmenta</span></label><label class="option"><input type="radio" name="q3" value="S’atura uns segons"><span>S’atura uns segons</span></label></div><div class="feedback">Durant l’exercici, els músculs necessiten més oxigen i nutrients, i el cor accelera.</div></article><article class="q" data-answer="Vasos sanguinis"><div class="pill">4/29 · Aparell circulatori</div><h3>Com s’anomenen els conductes pels quals circula la sang?</h3><div class="options"><label class="option"><input type="radio" name="q4" value="Nervis"><span>Nervis</span></label><label class="option"><input type="radio" name="q4" value="Vasos sanguinis"><span>Vasos sanguinis</span></label><label class="option"><input type="radio" name="q4" value="Bronquis"><span>Bronquis</span></label><label class="option"><input type="radio" name="q4" value="Intestins"><span>Intestins</span></label></div><div class="feedback">La sang circula pels vasos sanguinis.</div></article><article class="q" data-answer="Se’n produeixen més"><div class="pill">5/29 · Excreció</div><h3>Quan les cèl·lules treballen més durant l’exercici, què passa amb les substàncies de rebuig?</h3><div class="options"><label class="option"><input type="radio" name="q5" value="Se’n produeixen més"><span>Se’n produeixen més</span></label><label class="option"><input type="radio" name="q5" value="Se’n produeixen menys"><span>Se’n produeixen menys</span></label><label class="option"><input type="radio" name="q5" value="No varia la producció"><span>No varia la producció</span></label><label class="option"><input type="radio" name="q5" value="Desapareixen"><span>Desapareixen</span></label></div><div class="feedback">Quan augmenta l’activitat cel·lular, també augmenta la producció de residus.</div></article><article class="q" data-answer="Proteïnes"><div class="pill">6/29 · Alimentació</div><h3>Quin nutrient aporta especialment el peix?</h3><div class="options"><label class="option"><input type="radio" name="q6" value="Proteïnes"><span>Proteïnes</span></label><label class="option"><input type="radio" name="q6" value="Només vitamines"><span>Només vitamines</span></label><label class="option"><input type="radio" name="q6" value="Només hidrats de carboni"><span>Només hidrats de carboni</span></label><label class="option"><input type="radio" name="q6" value="Només fibra"><span>Només fibra</span></label></div><div class="feedback">El peix és una font important de proteïnes.</div></article><article class="q" data-answer="Vitamines i fibra alimentària"><div class="pill">7/29 · Alimentació</div><h3>Què aporten sobretot les verdures?</h3><div class="options"><label class="option"><input type="radio" name="q7" value="Greixos"><span>Greixos</span></label><label class="option"><input type="radio" name="q7" value="Proteïnes"><span>Proteïnes</span></label><label class="option"><input type="radio" name="q7" value="Vitamines i fibra alimentària"><span>Vitamines i fibra alimentària</span></label><label class="option"><input type="radio" name="q7" value="Només hidrats de carboni"><span>Només hidrats de carboni</span></label></div><div class="feedback">Les verdures destaquen pel seu aport de vitamines i fibra.</div></article><article class="q" data-answer="Hidrats de carboni"><div class="pill">8/29 · Alimentació</div><h3>Què aporta principalment el pa?</h3><div class="options"><label class="option"><input type="radio" name="q8" value="Hidrats de carboni"><span>Hidrats de carboni</span></label><label class="option"><input type="radio" name="q8" value="Proteïnes"><span>Proteïnes</span></label><label class="option"><input type="radio" name="q8" value="Greixos"><span>Greixos</span></label><label class="option"><input type="radio" name="q8" value="Només vitamines"><span>Només vitamines</span></label></div><div class="feedback">El pa aporta principalment hidrats de carboni.</div></article><article class="q" data-answer="Peix fresc"><div class="pill">9/29 · Dieta saludable</div><h3>Quin d’aquests aliments forma part habitualment d’una dieta saludable?</h3><div class="options"><label class="option"><input type="radio" name="q9" value="Peix fresc"><span>Peix fresc</span></label><label class="option"><input type="radio" name="q9" value="Brioixeria industrial"><span>Brioixeria industrial</span></label><label class="option"><input type="radio" name="q9" value="Refrescos ensucrats"><span>Refrescos ensucrats</span></label><label class="option"><input type="radio" name="q9" value="Llaminadures"><span>Llaminadures</span></label></div><div class="feedback">El peix fresc forma part d’una alimentació equilibrada.</div></article><article class="q" data-answer="Nutrients"><div class="pill">10/29 · Digestió</div><h3>Els aliments contenen substàncies que les cèl·lules necessiten per viure. Com s’anomenen?</h3><div class="options"><label class="option"><input type="radio" name="q10" value="Nutrients"><span>Nutrients</span></label><label class="option"><input type="radio" name="q10" value="Residus"><span>Residus</span></label><label class="option"><input type="radio" name="q10" value="Hormones"><span>Hormones</span></label><label class="option"><input type="radio" name="q10" value="Microbis"><span>Microbis</span></label></div><div class="feedback">Els nutrients són les substàncies útils que obtenim dels aliments.</div></article><article class="q" data-answer="Aparell digestiu"><div class="pill">11/29 · Digestió</div><h3>Quin aparell extreu els nutrients dels aliments?</h3><div class="options"><label class="option"><input type="radio" name="q11" value="Aparell digestiu"><span>Aparell digestiu</span></label><label class="option"><input type="radio" name="q11" value="Aparell respiratori"><span>Aparell respiratori</span></label><label class="option"><input type="radio" name="q11" value="Aparell locomotor"><span>Aparell locomotor</span></label><label class="option"><input type="radio" name="q11" value="Aparell nerviós"><span>Aparell nerviós</span></label></div><div class="feedback">L’aparell digestiu transforma els aliments i permet obtenir-ne nutrients.</div></article><article class="q" data-answer="Transformar els aliments"><div class="pill">12/29 · Digestió</div><h3>Quina és una funció bàsica de l’aparell digestiu?</h3><div class="options"><label class="option"><input type="radio" name="q12" value="Transformar els aliments"><span>Transformar els aliments</span></label><label class="option"><input type="radio" name="q12" value="Bombar sang"><span>Bombar sang</span></label><label class="option"><input type="radio" name="q12" value="Captar oxigen"><span>Captar oxigen</span></label><label class="option"><input type="radio" name="q12" value="Produir moviments"><span>Produir moviments</span></label></div><div class="feedback">L’aparell digestiu transforma els aliments perquè els nutrients puguin ser absorbits.</div></article><article class="q" data-answer="A la sang"><div class="pill">13/29 · Absorció</div><h3>On passen els nutrients després de ser absorbits a l’intestí?</h3><div class="options"><label class="option"><input type="radio" name="q13" value="A la sang"><span>A la sang</span></label><label class="option"><input type="radio" name="q13" value="Als pulmons"><span>Als pulmons</span></label><label class="option"><input type="radio" name="q13" value="A l’estómac"><span>A l’estómac</span></label><label class="option"><input type="radio" name="q13" value="A la pell"><span>A la pell</span></label></div><div class="feedback">Els nutrients absorbits passen a la sang.</div></article><article class="q" data-answer="Aigua i nutrients"><div class="pill">14/29 · Cultius cel·lulars</div><h3>En un cultiu cel·lular, què necessiten les cèl·lules per mantenir-se vives?</h3><div class="options"><label class="option"><input type="radio" name="q14" value="Aigua i nutrients"><span>Aigua i nutrients</span></label><label class="option"><input type="radio" name="q14" value="Només aigua"><span>Només aigua</span></label><label class="option"><input type="radio" name="q14" value="Només llum"><span>Només llum</span></label><label class="option"><input type="radio" name="q14" value="Només aire"><span>Només aire</span></label></div><div class="feedback">Les cèl·lules necessiten aigua i nutrients per viure.</div></article><article class="q" data-answer="A la d’aigua i nutrients"><div class="pill">15/29 · Cultius cel·lulars</div><h3>Si una placa només conté aigua i una altra conté aigua i nutrients, en quina és més probable que les cèl·lules es mantinguin vives i es reprodueixin?</h3><div class="options"><label class="option"><input type="radio" name="q15" value="A la d’aigua i nutrients"><span>A la d’aigua i nutrients</span></label><label class="option"><input type="radio" name="q15" value="A la d’aigua sola"><span>A la d’aigua sola</span></label><label class="option"><input type="radio" name="q15" value="A totes dues igual"><span>A totes dues igual</span></label><label class="option"><input type="radio" name="q15" value="A cap"><span>A cap</span></label></div><div class="feedback">Les cèl·lules necessiten nutrients, a més d’aigua.</div></article><article class="q" data-answer="Oxigen"><div class="pill">16/29 · Respiració cel·lular</div><h3>Si un cultiu cel·lular queda tancat hermèticament, quina substància de l’aire no podrà incorporar?</h3><div class="options"><label class="option"><input type="radio" name="q16" value="Oxigen"><span>Oxigen</span></label><label class="option"><input type="radio" name="q16" value="Glucosa"><span>Glucosa</span></label><label class="option"><input type="radio" name="q16" value="Fibra"><span>Fibra</span></label><label class="option"><input type="radio" name="q16" value="Proteïnes"><span>Proteïnes</span></label></div><div class="feedback">En un recipient hermètic no entra oxigen nou de l’exterior.</div></article><article class="q" data-answer="A través de la sang"><div class="pill">17/29 · Transport</div><h3>Com reben les cèl·lules del cos humà les substàncies que necessiten per viure?</h3><div class="options"><label class="option"><input type="radio" name="q17" value="A través de la sang"><span>A través de la sang</span></label><label class="option"><input type="radio" name="q17" value="Directament dels aliments sense digestió"><span>Directament dels aliments sense digestió</span></label><label class="option"><input type="radio" name="q17" value="Des de l’exterior del cos"><span>Des de l’exterior del cos</span></label><label class="option"><input type="radio" name="q17" value="Només dels músculs"><span>Només dels músculs</span></label></div><div class="feedback">La sang transporta nutrients i oxigen fins a les cèl·lules.</div></article><article class="q" data-answer="Digestiu, respiratori, circulatori i excretor"><div class="pill">18/29 · Nutrició</div><h3>Quins aparells treballen conjuntament en la funció de nutrició?</h3><div class="options"><label class="option"><input type="radio" name="q18" value="Digestiu, respiratori, circulatori i excretor"><span>Digestiu, respiratori, circulatori i excretor</span></label><label class="option"><input type="radio" name="q18" value="Digestiu i locomotor"><span>Digestiu i locomotor</span></label><label class="option"><input type="radio" name="q18" value="Nerviós i locomotor"><span>Nerviós i locomotor</span></label><label class="option"><input type="radio" name="q18" value="Respiratori i reproductor"><span>Respiratori i reproductor</span></label></div><div class="feedback">La nutrició humana implica obtenir nutrients i oxigen, transportar-los i eliminar residus.</div></article><article class="q" data-answer="Nutrients i oxigen"><div class="pill">19/29 · Integració</div><h3>Què transporta la sang fins a les cèl·lules?</h3><div class="options"><label class="option"><input type="radio" name="q19" value="Nutrients i oxigen"><span>Nutrients i oxigen</span></label><label class="option"><input type="radio" name="q19" value="Només aigua"><span>Només aigua</span></label><label class="option"><input type="radio" name="q19" value="Només diòxid de carboni"><span>Només diòxid de carboni</span></label><label class="option"><input type="radio" name="q19" value="Només residus"><span>Només residus</span></label></div><div class="feedback">La sang distribueix nutrients i oxigen a totes les cèl·lules.</div></article><article class="q" data-answer="Substàncies de rebuig"><div class="pill">20/29 · Integració</div><h3>Què recull la sang de les cèl·lules?</h3><div class="options"><label class="option"><input type="radio" name="q20" value="Substàncies de rebuig"><span>Substàncies de rebuig</span></label><label class="option"><input type="radio" name="q20" value="Només vitamines"><span>Només vitamines</span></label><label class="option"><input type="radio" name="q20" value="Només oxigen"><span>Només oxigen</span></label><label class="option"><input type="radio" name="q20" value="Aliments sencers"><span>Aliments sencers</span></label></div><div class="feedback">La sang també recull substàncies de rebuig produïdes per les cèl·lules.</div></article><article class="q" data-answer="Aparell respiratori"><div class="pill">21/29 · Relació d’aparells</div><h3>Si una anàlisi mostra un nivell baix d’oxigen a la sang, quin aparell pot estar fallant?</h3><div class="options"><label class="option"><input type="radio" name="q21" value="Aparell respiratori"><span>Aparell respiratori</span></label><label class="option"><input type="radio" name="q21" value="Aparell digestiu"><span>Aparell digestiu</span></label><label class="option"><input type="radio" name="q21" value="Aparell excretor"><span>Aparell excretor</span></label><label class="option"><input type="radio" name="q21" value="Aparell locomotor"><span>Aparell locomotor</span></label></div><div class="feedback">L’oxigen entra al cos gràcies a l’aparell respiratori.</div></article><article class="q" data-answer="Aparell digestiu"><div class="pill">22/29 · Relació d’aparells</div><h3>Si una anàlisi mostra una quantitat baixa de proteïnes a la sang, quin aparell pot estar fallant?</h3><div class="options"><label class="option"><input type="radio" name="q22" value="Aparell digestiu"><span>Aparell digestiu</span></label><label class="option"><input type="radio" name="q22" value="Aparell respiratori"><span>Aparell respiratori</span></label><label class="option"><input type="radio" name="q22" value="Aparell excretor"><span>Aparell excretor</span></label><label class="option"><input type="radio" name="q22" value="Aparell circulatori"><span>Aparell circulatori</span></label></div><div class="feedback">L’aparell digestiu és l’encarregat d’obtenir i absorbir nutrients com les proteïnes.</div></article><article class="q" data-answer="Aparell excretor"><div class="pill">23/29 · Relació d’aparells</div><h3>Si una anàlisi mostra nivells alts d’urea a la sang, quin aparell pot estar fallant?</h3><div class="options"><label class="option"><input type="radio" name="q23" value="Aparell excretor"><span>Aparell excretor</span></label><label class="option"><input type="radio" name="q23" value="Aparell digestiu"><span>Aparell digestiu</span></label><label class="option"><input type="radio" name="q23" value="Aparell respiratori"><span>Aparell respiratori</span></label><label class="option"><input type="radio" name="q23" value="Aparell nerviós"><span>Aparell nerviós</span></label></div><div class="feedback">L’urea és una substància de rebuig que han d’eliminar els ronyons, que formen part de l’aparell excretor.</div></article><article class="q" data-answer="Asma"><div class="pill">24/29 · Pacients i malalties</div><h3>El pacient 1 té un nivell d’oxigen a la sang de 90,9%, per sota del valor normal. Quina malaltia pot patir?</h3><div class="options"><label class="option"><input type="radio" name="q24" value="Asma"><span>Asma</span></label><label class="option"><input type="radio" name="q24" value="Malaltia de Crohn"><span>Malaltia de Crohn</span></label><label class="option"><input type="radio" name="q24" value="Insuficiència renal"><span>Insuficiència renal</span></label><label class="option"><input type="radio" name="q24" value="Anèmia"><span>Anèmia</span></label></div><div class="feedback">Si el problema és l’oxigen a la sang, el trastorn apunta a l’aparell respiratori; en aquest cas, l’asma.</div></article><article class="q" data-answer="Malaltia de Crohn"><div class="pill">25/29 · Pacients i malalties</div><h3>El pacient 2 té una quantitat de proteïnes en sang de 42,6 g/L, per sota del valor normal. Quina malaltia pot patir?</h3><div class="options"><label class="option"><input type="radio" name="q25" value="Malaltia de Crohn"><span>Malaltia de Crohn</span></label><label class="option"><input type="radio" name="q25" value="Asma"><span>Asma</span></label><label class="option"><input type="radio" name="q25" value="Insuficiència renal"><span>Insuficiència renal</span></label><label class="option"><input type="radio" name="q25" value="Bronquitis"><span>Bronquitis</span></label></div><div class="feedback">Si el problema és l’obtenció o l’absorció de nutrients, el trastorn apunta a l’aparell digestiu; en aquest cas, la malaltia de Crohn.</div></article><article class="q" data-answer="Insuficiència renal"><div class="pill">26/29 · Pacients i malalties</div><h3>El pacient 3 té un nivell d’urea de 0,59 g/L, per sobre del valor normal. Quina malaltia pot patir?</h3><div class="options"><label class="option"><input type="radio" name="q26" value="Insuficiència renal"><span>Insuficiència renal</span></label><label class="option"><input type="radio" name="q26" value="Asma"><span>Asma</span></label><label class="option"><input type="radio" name="q26" value="Malaltia de Crohn"><span>Malaltia de Crohn</span></label><label class="option"><input type="radio" name="q26" value="Gastroenteritis"><span>Gastroenteritis</span></label></div><div class="feedback">Un excés d’urea a la sang indica un problema de l’aparell excretor; en aquest cas, insuficiència renal.</div></article><article class="q" data-answer="Els nivells d’oxigen"><div class="pill">27/29 · Interpretació d’anàlisis</div><h3>En el pacient 1, quina característica de la sang surt fora dels valors normals?</h3><div class="options"><label class="option"><input type="radio" name="q27" value="Els nivells d’oxigen"><span>Els nivells d’oxigen</span></label><label class="option"><input type="radio" name="q27" value="La quantitat de proteïnes"><span>La quantitat de proteïnes</span></label><label class="option"><input type="radio" name="q27" value="Els nivells d’urea"><span>Els nivells d’urea</span></label><label class="option"><input type="radio" name="q27" value="El recompte de glòbuls vermells"><span>El recompte de glòbuls vermells</span></label></div><div class="feedback">En el pacient 1, l’única dada alterada és el percentatge d’oxigen a la sang.</div></article><article class="q" data-answer="La quantitat de proteïnes"><div class="pill">28/29 · Interpretació d’anàlisis</div><h3>En el pacient 2, quina característica de la sang surt fora dels valors normals?</h3><div class="options"><label class="option"><input type="radio" name="q28" value="La quantitat de proteïnes"><span>La quantitat de proteïnes</span></label><label class="option"><input type="radio" name="q28" value="Els nivells d’oxigen"><span>Els nivells d’oxigen</span></label><label class="option"><input type="radio" name="q28" value="Els nivells d’urea"><span>Els nivells d’urea</span></label><label class="option"><input type="radio" name="q28" value="El recompte de glòbuls vermells"><span>El recompte de glòbuls vermells</span></label></div><div class="feedback">En el pacient 2, l’única dada alterada és la quantitat de proteïnes en sang.</div></article><article class="q" data-answer="Els nivells d’urea"><div class="pill">29/29 · Interpretació d’anàlisis</div><h3>En el pacient 3, quina característica de la sang surt fora dels valors normals?</h3><div class="options"><label class="option"><input type="radio" name="q29" value="Els nivells d’urea"><span>Els nivells d’urea</span></label><label class="option"><input type="radio" name="q29" value="Els nivells d’oxigen"><span>Els nivells d’oxigen</span></label><label class="option"><input type="radio" name="q29" value="La quantitat de proteïnes"><span>La quantitat de proteïnes</span></label><label class="option"><input type="radio" name="q29" value="El recompte de glòbuls vermells"><span>El recompte de glòbuls vermells</span></label></div><div class="feedback">En el pacient 3, l’única dada alterada és el nivell d’urea en sang.</div></article>
+<div class="actions">
+<button type="button" id="check" class="primary">✅ Comprova les respostes</button>
+<button type="reset" id="retry" class="secondary">🔄 Tornar-la a fer</button>
+</div>
+</form>
+
+<div id="result" class="result" aria-live="polite"></div>
+<p class="small" style="text-align:center">Sense registre ni contrasenya. Les respostes no s’envien a cap servidor.</p>
+</div>
+
+<script>
+(function(){
+  var form=document.getElementById('quiz');
+  var cards=document.getElementsByClassName('q');
+  var count=document.getElementById('count');
+  var fill=document.getElementById('fill');
+  var result=document.getElementById('result');
+
+  function update(){
+    var n=0;
+    for(var i=0;i<cards.length;i++){
+      if(form.querySelector('input[name="q'+(i+1)+'"]:checked')) n++;
+    }
+    count.innerHTML=n+' de '+cards.length+' respostes';
+    fill.style.width=(n/cards.length*100)+'%';
+
+    var labels=document.getElementsByClassName('option');
+    for(var j=0;j<labels.length;j++){
+      labels[j].className=labels[j].className.replace(' selected','').replace(' good','').replace(' bad','');
+      var radio=labels[j].getElementsByTagName('input')[0];
+      if(radio && radio.checked) labels[j].className+=' selected';
+    }
+  }
+
+  function correctQuiz(){
+    var score=0;
+    for(var i=0;i<cards.length;i++){
+      var card=cards[i];
+      var answer=card.getAttribute('data-answer');
+      var selected=form.querySelector('input[name="q'+(i+1)+'"]:checked');
+      var feedback=card.getElementsByClassName('feedback')[0];
+      var labels=card.getElementsByClassName('option');
+      if(!feedback.getAttribute('data-original')) feedback.setAttribute('data-original',feedback.innerHTML);
+      var original=feedback.getAttribute('data-original');
+      card.className=card.className.replace(' correct','').replace(' wrong','');
+      for(var j=0;j<labels.length;j++){
+        labels[j].className=labels[j].className.replace(' good','').replace(' bad','');
+        var r=labels[j].getElementsByTagName('input')[0];
+        if(r.value===answer) labels[j].className+=' good';
+        if(selected && r===selected && selected.value!==answer) labels[j].className+=' bad';
+      }
+      if(selected && selected.value===answer){
+        score++;
+        card.className+=' correct';
+        feedback.innerHTML='✅ <strong>Correcte!</strong> '+original;
+      } else {
+        card.className+=' wrong';
+        feedback.innerHTML='❌ <strong>Resposta correcta: '+answer+'.</strong> '+original;
+      }
+      if(feedback.className.indexOf('show')===-1) feedback.className+=' show';
+    }
+    var pct=Math.round(score/cards.length*100);
+    result.style.display='block';
+    result.innerHTML='Has encertat <strong>'+score+' de '+cards.length+'</strong> ('+pct+'%).';
+    result.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+
+  function resetQuiz(){
+    window.setTimeout(function(){
+      for(var i=0;i<cards.length;i++){
+        var card=cards[i];
+        var feedback=card.getElementsByClassName('feedback')[0];
+        card.className=card.className.replace(' correct','').replace(' wrong','');
+        feedback.className=feedback.className.replace(' show','');
+        var original=feedback.getAttribute('data-original');
+        if(original) feedback.innerHTML=original;
+      }
+      var labels=document.getElementsByClassName('option');
+      for(var j=0;j<labels.length;j++){
+        labels[j].className=labels[j].className.replace(' selected','').replace(' good','').replace(' bad','');
+      }
+      result.style.display='none';
+      result.innerHTML='';
+      update();
+      window.scrollTo(0,0);
+    },0);
+  }
+
+  form.addEventListener('change',update,false);
+  document.getElementById('check').addEventListener('click',correctQuiz,false);
+  document.getElementById('retry').addEventListener('click',resetQuiz,false);
+  update();
+})();
+</script>
+</body>
+</html>
